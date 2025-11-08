@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<head><title>mid-task3</title></head>
+<body>
+    <h1 style="text-align: center;">Mohamed yasser - 21100838</h1>
+     <input type="file" id="fileInput" accept="image/*" />
+    <button  type="button" onclick="show_product()">show products</button>
+    <p id="one"></p>
+    <button type="button" onclick="add()">add product</button>
+    <button type="button" onclick="del()">delete product</button>
+    <script>
+        let products=[
+            {image:"bottle.jpg",name:"bottle",id:"1",price:"100"},
+             {image:"hpcarpet.jpg",name:"harry potter carpet",id:"2",price:"250"},
+              {image:"brush.jpg",name:"brush",id:"3",price:"50"},
+               {image:"laptop.jpg",name:"laptop",id:"4",price:"54000"},
+                {image:"wand.jpg",name:"wand",id:"5",price:"300"}
+
+        ]
+        function show_product(){
+            output="the products are" + "<br>"
+            for(let product of products) {
+                output+= '<img src="' + product.image + '" width="100px" style="margin:5px"><br>' +
+                " name : " + product.name + 
+                " id : " + product.id + 
+                " price : " + product.price + "<br>"
+            }
+            document.getElementById("one").innerHTML=output
+        }
+        function add(){
+            let fileInput = document.getElementById("fileInput")
+            let file = fileInput.files[0]
+            if (!file) {
+        alert("Please choose an image first!");
+        return;
+    }
+    const imagePath = URL.createObjectURL(file);
+
+    let name=prompt("please enter your product name")
+    let id=prompt("please enter your product id")
+    let price=prompt("please enter your product price")
+    products.push({image:imagePath,name:name,id:id,price:price})
+    show_product()
+
+        }
+        function del(){
+            let id = prompt("please enter your product id")
+            products=products.filter(function(product){
+                return product.id!=id
+
+            })
+            show_product()
+
+        
+        }
+    </script>
+</body>
+</html>
